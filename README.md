@@ -11,17 +11,19 @@ A Persian, admin-only Telegram assistant bot built with **Python standard librar
 
 > **Security & Architecture Note:** No bot tokens, API keys, or Telegram IDs are included in this repository. All secrets are read exclusively from environment variables (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`), and `config.json`, `.env`, and `data/` are excluded via `.gitignore`. This bot is a **remote interface and task queue** — simple menus and status commands respond instantly, while real AI tasks are queued in `data/inbox.jsonl` for your AI agent (such as Muse) to execute and reply back in Telegram.
 
----
+## Simple 3-Step Setup with Muse (No Coding Needed)
 
-## One-Step Setup with Muse (Download ZIP & Run)
+1. **Download as ZIP:** Click the green **`Code`** button at the top of this page and choose **`Download ZIP`**.
+2. **Send the ZIP to Muse:** Upload the downloaded ZIP file directly to **Muse** and tell Muse to install and run it for you.
+3. **Enter Your 3 Required Credentials in Muse's Admin Box:** Give Muse (and make sure you enter them in **Muse's admin/credentials box**):
+   - **Telegram Bot Token** (`TELEGRAM_BOT_TOKEN` from `@BotFather`)
+   - **Your Numeric Telegram Admin ID** (`admin_telegram_id` — required; the bot will not work without it)
+   - **Gemini API Key** (`GEMINI_API_KEY` — for voice replies)
 
-If you downloaded this repository as a **ZIP** file (`Code → Download ZIP`), you do not need to configure it manually. Hand the ZIP file directly to **Muse** and send this prompt:
-
+Ready-to-paste prompt for **Muse**:
 ```text
-Extract this ZIP (muse-assistant-bot), read agent/AGENT_INSTRUCTIONS.md, install and configure the Telegram bot for me, ask me for my TELEGRAM_BOT_TOKEN, admin_telegram_id, and optional GEMINI_API_KEY, then start the bot and watchdog and monitor data/inbox.jsonl.
+Extract this ZIP (muse-assistant-bot), read agent/AGENT_INSTRUCTIONS.md, and install & run the Telegram bot for me. Ask me for my TELEGRAM_BOT_TOKEN, numeric admin_telegram_id, and GEMINI_API_KEY (or read them from the admin fields), configure config.json and environment variables, start bot/bot.py and watchdog/watchdog.sh, and monitor data/inbox.jsonl.
 ```
-
-Muse will automatically extract the archive, create `config.json` from `config.example.json`, request only your required credentials, launch `bot/bot.py` and `watchdog/watchdog.sh`, and begin processing your Telegram requests.
 
 ## Key Capabilities
 
@@ -51,7 +53,7 @@ Muse will automatically extract the archive, create `config.json` from `config.e
 - **Auto-Restart Watchdog:** `watchdog/watchdog.sh` automatically restarts the bot if it disconnects and reports pending items in `data/inbox.jsonl`.
 - **Resilient Polling:** Fast 5-second reconnect loop with a single-instance lock to prevent duplicate bot processes.
 
-## Installation & Quick Start
+## Manual Installation & Quick Start
 
 ### Prerequisites
 - Python **3.10+** (core bot requires zero external packages)
