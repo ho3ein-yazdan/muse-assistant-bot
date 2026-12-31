@@ -4,10 +4,13 @@
 
 A Persian, admin-only Telegram assistant bot built with **Python standard library only** — turning Telegram into a remote control panel and chat workspace for **Muse** (or any AI agent) when you don't have access to the desktop or web app.
 
+![Release](https://img.shields.io/badge/Release-v1.0.0-d4af37)
 ![Python](https://img.shields.io/badge/Python-%3E%3D3.10-3c873a)
 ![Dependencies](https://img.shields.io/badge/Core-Stdlib%20Only-d4af37)
 ![License](https://img.shields.io/badge/License-MIT-d4af37)
 ![Agent](https://img.shields.io/badge/AI%20Agent-Muse%20Ready-3c873a)
+
+![Muse Assistant Bot Banner](assets/social-preview.png)
 
 > **Security & Architecture Note:** No bot tokens, API keys, or Telegram IDs are included in this repository. All secrets are read exclusively from environment variables (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`), and `config.json`, `.env`, and `data/` are excluded via `.gitignore`. This bot is a **remote interface and task queue** — simple menus and status commands respond instantly, while real AI tasks are queued in `data/inbox.jsonl` for your AI agent (such as Muse) to execute and reply back in Telegram.
 

@@ -4,10 +4,13 @@
 
 ربات دستیار فارسی و تک‌ادمین تلگرام با **هسته کاملاً مبتنی بر کتابخانه استاندارد پایتون** — برای کنترل **Muse** (یا هر ایجنت هوش مصنوعی دیگر) از داخل تلگرام در زمان‌هایی که به اپلیکیشن یا نسخه وب دسترسی ندارید.
 
+![Release](https://img.shields.io/badge/Release-v1.0.0-d4af37)
 ![Python](https://img.shields.io/badge/Python-%3E%3D3.10-3c873a)
 ![Dependencies](https://img.shields.io/badge/Core-Stdlib%20Only-d4af37)
 ![License](https://img.shields.io/badge/License-MIT-d4af37)
 ![Agent](https://img.shields.io/badge/AI%20Agent-Muse%20Ready-3c873a)
+
+![بنر ربات دستیار تلگرام میوس](assets/social-preview.png)
 
 > **نکته امنیتی و معماری:** هیچ توکن ربات، کلید API یا آیدی شخصی تلگرام در این مخزن وجود ندارد. تمام کلیدها فقط از متغیرهای محیطی (`TELEGRAM_BOT_TOKEN` و `GEMINI_API_KEY`) خوانده می‌شوند و فایل‌های `config.json`، `.env` و پوشه `data/` در `.gitignore` قرار دارند. این ربات به‌تنهایی «مغز» نیست؛ منوها و دستورهای ساده را فوری پاسخ می‌دهد و کارهای واقعی را در `data/inbox.jsonl` صف می‌کند تا ایجنت هوش مصنوعی شما (مثل Muse) آن‌ها را اجرا کرده و نتیجه را در همان تلگرام بفرستد.
 
