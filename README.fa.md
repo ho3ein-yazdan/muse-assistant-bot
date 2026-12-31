@@ -127,8 +127,6 @@ muse-assistant-bot/
 │   └── watchdog.sh              # نگهبان ری‌استارت خودکار و گزارش اینباکس
 ├── agent/
 │   └── AGENT_INSTRUCTIONS.md    # پروتکل نصب خودکار و دستور کار ایجنت (Muse)
-├── docs/
-│   └── FOR-GEMINI.md            # چک‌لیست انتشار
 └── data/
     └── .gitkeep                 # پوشه داده‌های اجرایی (inbox/done/state — خارج از گیت)
 ```

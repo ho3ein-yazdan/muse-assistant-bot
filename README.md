@@ -127,8 +127,6 @@ muse-assistant-bot/
 │   └── watchdog.sh              # Auto-restart watchdog & inbox monitor
 ├── agent/
 │   └── AGENT_INSTRUCTIONS.md    # Auto-setup & runtime protocol for Muse / AI agents
-├── docs/
-│   └── FOR-GEMINI.md            # Release checklist and notes
 └── data/
     └── .gitkeep                 # Runtime data directory (inbox/done/state — gitignored)
 ```
