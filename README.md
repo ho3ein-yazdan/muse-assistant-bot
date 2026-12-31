@@ -1,63 +1,136 @@
-# Muse Telegram Assistant Bot 🤖
+# Muse Assistant Bot (`muse-assistant-bot`)
 
-ربات دستیار فارسی تلگرام — محیط کاری شبیه چت، داخل خود تلگرام.
-A Persian, admin-only Telegram assistant bot (Python standard library only for the core).
+🌐 Language: **English** | [فارسی (Persian)](README.fa.md)
 
-## این ربات چیست؟
-دکمه‌ها و دستورهای ساده را خودش فوری جواب می‌دهد؛ کارهای واقعی (چت، تسک، ویس، عکس/ویدیو، شبکه‌های اجتماعی، گزارش، زیرنویس و…) را به‌صورت خط‌های JSON در `data/inbox.jsonl` صف می‌کند تا یک ایجنت هوش مصنوعی (مثلاً Muse یا هر ورکر دیگری که خودتان وصل می‌کنید) آن‌ها را پردازش کند و جواب را در همان تلگرام بفرستد. پیام متنی جواب متنی می‌گیرد و ویس، جواب صوتی (Gemini TTS).
+A Persian, admin-only Telegram assistant bot built with **Python standard library only** — turning Telegram into a remote control panel and chat workspace for **Muse** (or any AI agent) when you don't have access to the desktop or web app.
 
-## امکانات
-- 🔐 فقط ادمین (`admin_telegram_id` در `config.json`)؛ پیام بقیه رد و برای ادمین فوروارد می‌شود
-- 🗂 منوی دسته‌بندی‌شده: 📸 اینستاگرام، 💬 چت و کارها، 🎨 ساخت محتوا، ✨ جمنای، 🧰 ابزارها، ⚙️ تنظیمات، 🗄 بکاپ و راهنما — هم اینلاین و هم کیبورد پایین صفحه
-- 📸 اینستاگرام: وضعیت پیج، کامنت پین ویدیوی جدید، تحلیل کامنت‌ها، استوری‌های ۲۴ ساعت، صف تأیید پاسخ کامنت، تقویم محتوا، هشدار افت بازدید، استوری روزانه، بررسی دایرکت/تبلیغات، رصد پیج‌های مشابه، گزارش هفتگی
-- ✨ جمنای: چت، عکس با نانوبنانا، ویدیو، داستان و ویس طولانی، تحقیق عمیق، AI Studio
-- 🧰 ابزارها: ترجمه، خلاصه‌سازی، نوشتن متن، ایده‌پردازی، کپشن و هشتگ، برنامه‌ریزی، سناریوی ویدیو، قلاب، عنوان و کاور، متن گویندگی، زیرنویس فارسی ویدیو (چند سبک: کلمه‌به‌کلمه، باکس، سینمایی، رنگی، کارائوکه، سبک شخصی با پیش‌نمایش)
-- 🎤 ویس: رونویسی محلی با faster-whisper (اختیاری) + پاسخ صوتی Gemini TTS / Gemini Live
-- 📊 پیام پیشرفت زنده: برای هر درخواست یک پیام پیشرفت ارسال و در مراحل واقعی (۲۵/۵۰/۷۵/۹۰/۱۰۰٪) ویرایش می‌شود؛ ضربان قلب زمان سپری‌شده را نشان می‌دهد
-- ✅ تأیید محتوا با دکمه‌های اینلاین تأیید/رد؛ خرید، پرداخت و تأییدهای امن هرگز در تلگرام انجام نمی‌شوند
-- 🗄 بکاپ کد / بکاپ کامل و بازگردانی از زیپ با اعتبارسنجی سخت‌گیرانه (وایت‌لیست فایل، رد فایل‌های توکن/رمز، سقف حجم، چک نحوی پایتون قبل از نوشتن) — توکن هرگز داخل بکاپ نیست
-- 🚀 مینی‌اپ تلگرام (`miniapp/index.html`) با همان منوها
-- 🐕 نگهبان (`watchdog/watchdog.sh`): اگر ربات خوابیده باشد دوباره راهش می‌اندازد و کار جدید اینباکس را گزارش می‌کند
-- 🎨 استایل پیام متنوع (`bot/msgstyle.py`): هر پیام قالب/ایموجی تازه می‌گیرد تا تکراری نشود
-- 🔄 اتصال پایدار: polling با reconnect سریع (۵ ثانیه) و قفل تک‌نمونه‌ای (single-instance lock)
+![Python](https://img.shields.io/badge/Python-%3E%3D3.10-3c873a)
+![Dependencies](https://img.shields.io/badge/Core-Stdlib%20Only-d4af37)
+![License](https://img.shields.io/badge/License-MIT-d4af37)
+![Agent](https://img.shields.io/badge/AI%20Agent-Muse%20Ready-3c873a)
 
-## ساختار
-```
-bot/bot.py          ربات اصلی (polling، منوها، صف اینباکس، بکاپ/ریستور، پیشرفت)
-bot/telegram.py     ابزار خط فرمان ارسال پیام/ویس/عکس/ویدیو و progress-update
-bot/msgstyle.py     استایل پیام‌ها
-bot/transcribe.py   رونویسی ویس با faster-whisper (اختیاری)
-gemini/tts.py       تبدیل متن به صدا با Gemini TTS
-gemini/live.py      کلاینت Gemini Live (ویس به ویس)
-miniapp/index.html  مینی‌اپ تلگرام
-watchdog/watchdog.sh نگهبان: ری‌استارت خودکار + گزارش اینباکس
-agent/AGENT_INSTRUCTIONS.md  دستور کار ایجنتی که اینباکس را پردازش می‌کند
-config.example.json نمونه کانفیگ (کپی کنید به config.json)
-.env.example        نمونه متغیرهای محیطی
-data/               داده اجرایی (inbox/done/state) — در گیت نیست
+> **Security & Architecture Note:** No bot tokens, API keys, or Telegram IDs are included in this repository. All secrets are read exclusively from environment variables (`TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`), and `config.json`, `.env`, and `data/` are excluded via `.gitignore`. This bot is a **remote interface and task queue** — simple menus and status commands respond instantly, while real AI tasks are queued in `data/inbox.jsonl` for your AI agent (such as Muse) to execute and reply back in Telegram.
+
+---
+
+## One-Step Setup with Muse (Download ZIP & Run)
+
+If you downloaded this repository as a **ZIP** file (`Code → Download ZIP`), you do not need to configure it manually. Hand the ZIP file directly to **Muse** and send this prompt:
+
+```text
+Extract this ZIP (muse-assistant-bot), read agent/AGENT_INSTRUCTIONS.md, install and configure the Telegram bot for me, ask me for my TELEGRAM_BOT_TOKEN, admin_telegram_id, and optional GEMINI_API_KEY, then start the bot and watchdog and monitor data/inbox.jsonl.
 ```
 
-## راه‌اندازی
-1. از BotFather یک ربات بسازید و توکن بگیرید. آیدی عددی تلگرام خودتان را هم پیدا کنید.
-2. `cp config.example.json config.json` و `admin_telegram_id` و `assistant_name` را پر کنید.
-3. توکن‌ها فقط در متغیر محیطی، هرگز در کد یا گیت:
-   ```bash
-   export TELEGRAM_BOT_TOKEN="توکن ربات شما"
-   export GEMINI_API_KEY="کلید جمنای شما"   # اختیاری، برای ویس
-   ```
-4. اجرا: `python3 bot/bot.py`  (پایتون ۳٫۱۰+؛ هسته بدون هیچ پکیج خارجی)
-5. نگهبان را هر دقیقه با cron یا systemd timer اجرا کنید:
-   ```cron
-   * * * * * /path/to/telegram-assistant-bot/watchdog/watchdog.sh >> /path/to/data/watchdog.log 2>&1
-   ```
-6. ایجنت پردازش‌کننده را طبق `agent/AGENT_INSTRUCTIONS.md` وصل کنید تا `data/inbox.jsonl` را بخواند و جواب بدهد. بدون ایجنت، ربات منوها و دستورهای فوری را جواب می‌دهد و بقیه را صف می‌کند.
-7. مینی‌اپ (اختیاری): `miniapp/index.html` را روی یک HTTPS میزبانی کنید و آدرسش را در `miniapp_url` کانفیگ بگذارید.
+Muse will automatically extract the archive, create `config.json` from `config.example.json`, request only your required credentials, launch `bot/bot.py` and `watchdog/watchdog.sh`, and begin processing your Telegram requests.
 
-رونویسی محلی ویس اختیاری است: `pip install faster-whisper numpy` و ffmpeg.
+## Key Capabilities
 
-## امنیت
-- `config.json`، `.env` و `data/` در `.gitignore` هستند؛ هرگز توکن/کلید/آیدی شخصی را کامیت نکنید.
-- اگر توکنی لو رفت، از BotFather همان لحظه revoke کنید.
+### 1. Strict Single-Admin Access Control
+- **Admin-Only Lock:** Only the numeric `admin_telegram_id` configured in `config.json` can operate the bot.
+- **Unauthorized Alerts:** Messages from any other Telegram user are rejected immediately and forwarded to the admin.
 
-## مجوز
-MIT — آزادانه استفاده و تغییر دهید.
+### 2. Dual Synchronized Menu System & Mini App
+- **7 Categorized Menus:** Instagram, Chat & Tasks, Content Creation, Gemini, Tools, Settings, and Backup & Help — available as both inline buttons and a hideable bottom keyboard (`/menu`, `/hide`).
+- **Telegram Mini App:** Includes a ready-to-host WebApp (`miniapp/index.html`) mirroring all 7 categories inside Telegram.
+
+### 3. AI Agent Inbox Queue & Live Progress
+- **JSONL Task Queue:** Complex tasks (chat, research, content generation, media analysis, social media workflows) are appended as structured JSON lines to `data/inbox.jsonl`.
+- **Live Progress Messages:** Each queued task sends a live status message updated in place at real milestones (`25% / 50% / 75% / 90% / 100%`) with an elapsed-time heartbeat.
+- **Safe Human-in-the-Loop Approvals:** Supports inline Approve/Reject buttons for content; payments, purchases, and sensitive security confirmations are never performed inside Telegram.
+
+### 4. Voice Input & Gemini Audio Replies
+- **Gemini TTS & Gemini Live:** Voice messages receive natural spoken replies via `gemini/tts.py` or `gemini/live.py` with automatic fallback rules.
+- **Optional Local Transcription:** Supports local voice-to-text transcription using `faster-whisper` (`bot/transcribe.py`).
+
+### 5. Social Media & Content Creator Workflows
+- **Instagram Management:** Page status, pinned comment checks, comment analysis, 24h story reviews, threaded comment-reply approval queues, content calendar, view-drop alerts, DM/ad checks, competitor tracking, and weekly reports.
+- **Content & Subtitles:** Translation, summarization, captions/hashtags, scripts, hooks, covers, voiceover text, and multi-style Persian video subtitles.
+
+### 6. Validated Backup, Restore & Watchdog
+- **Safe Backup/Restore:** Code or full backups with strict ZIP validation (whitelisted files only, automatic rejection of tokens/secrets, size limits, and Python syntax checks before writing).
+- **Auto-Restart Watchdog:** `watchdog/watchdog.sh` automatically restarts the bot if it disconnects and reports pending items in `data/inbox.jsonl`.
+- **Resilient Polling:** Fast 5-second reconnect loop with a single-instance lock to prevent duplicate bot processes.
+
+## Installation & Quick Start
+
+### Prerequisites
+- Python **3.10+** (core bot requires zero external packages)
+- A Telegram Bot Token from `@BotFather` and your numeric Telegram user ID
+- *(Optional)* `GEMINI_API_KEY` for voice replies
+- *(Optional)* `faster-whisper`, `numpy`, and `ffmpeg` for local voice transcription
+
+### 1. Clone or Extract the Repository
+```bash
+git clone https://github.com/ho3ein-yazdan/muse-assistant-bot.git
+cd muse-assistant-bot
+```
+
+### 2. Configure `config.json` & Environment Variables
+```bash
+cp config.example.json config.json
+# Edit config.json and set your numeric "admin_telegram_id" and "assistant_name"
+
+export TELEGRAM_BOT_TOKEN="your-telegram-bot-token"
+export GEMINI_API_KEY="your-gemini-api-key"   # Optional, for voice replies
+```
+
+> Never commit `config.json`, `.env`, or `data/` to Git. If a token is ever exposed, revoke it immediately in `@BotFather`.
+
+### 3. Run the Bot & Watchdog
+```bash
+# Start the core bot
+python3 bot/bot.py
+
+# Optional: run the watchdog loop in the background
+WATCHDOG_LOOP=1 ./watchdog/watchdog.sh
+
+# Or schedule the watchdog every minute via cron:
+# * * * * * /path/to/muse-assistant-bot/watchdog/watchdog.sh >> /path/to/data/watchdog.log 2>&1
+```
+
+### 4. Connect Muse or Your AI Agent
+Follow [`agent/AGENT_INSTRUCTIONS.md`](agent/AGENT_INSTRUCTIONS.md) so your agent monitors `data/inbox.jsonl`, updates live progress via `bot/telegram.py progress-update`, replies via `bot/telegram.py send-message` / `send-voice`, and archives completed jobs to `data/done.jsonl`.
+
+### 5. Optional Extras
+```bash
+# Optional local voice transcription
+pip install faster-whisper numpy
+
+# Optional Telegram Mini App
+# Host miniapp/index.html over HTTPS and paste the URL into "miniapp_url" in config.json
+```
+
+## Project Structure
+
+```text
+muse-assistant-bot/
+├── README.md                    # English documentation
+├── README.fa.md                 # Persian documentation (راهنمای فارسی)
+├── LICENSE                      # MIT License
+├── .gitignore                   # Excludes .env, config.json, data/, logs, backups
+├── .env.example                 # Environment variable template (tokens & keys)
+├── config.example.json          # Config template (admin_telegram_id, models, Mini App)
+├── requirements-optional.txt    # Optional dependencies for local transcription
+├── bot/
+│   ├── bot.py                   # Core bot (polling, menus, inbox queue, backup/restore, progress)
+│   ├── telegram.py              # CLI helper to send text/voice/photo/video & progress updates
+│   ├── msgstyle.py              # Dynamic message templates and emoji styles
+│   └── transcribe.py            # Optional faster-whisper local voice transcription
+├── gemini/
+│   ├── tts.py                   # Gemini TTS audio reply generator
+│   └── live.py                  # Gemini Live voice-to-voice client
+├── miniapp/
+│   └── index.html               # Telegram WebApp Mini App UI
+├── watchdog/
+│   └── watchdog.sh              # Auto-restart watchdog & inbox monitor
+├── agent/
+│   └── AGENT_INSTRUCTIONS.md    # Auto-setup & runtime protocol for Muse / AI agents
+├── docs/
+│   └── FOR-GEMINI.md            # Release checklist and notes
+└── data/
+    └── .gitkeep                 # Runtime data directory (inbox/done/state — gitignored)
+```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
