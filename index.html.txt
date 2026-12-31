@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دستیار — مینی‌اپ Muse</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0f1115;--card:#1a1e27;--card2:#222836;--text:#f2f4f8;--muted:#9aa3b2;--accent:#7c6cff;--accent2:#2dd4bf;--border:#2b3245}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding:16px 14px 110px}
+header{display:flex;align-items:center;gap:12px;margin:6px 2px 16px}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:30px}
+h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-inline-end:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:right;color:var(--text);cursor:pointer;font-size:15px}
+.card:active{transform:scale(.98);background:var(--card2)}
+.card .ic{font-size:24px;display:block;margin-bottom:8px}
+.card small{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.7}
+.wide{grid-column:1/-1}
+h2{font-size:15px;margin:20px 2px 10px;color:var(--muted)}
+#chat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;min-height:120px;line-height:2;font-size:14px}
+.msg{margin:8px 0}.me{text-align:left}.me span{background:var(--accent);padding:8px 12px;border-radius:14px;display:inline-block}
+.bot span{background:var(--card2);padding:8px 12px;border-radius:14px;display:inline-block}
+.bar{position:fixed;bottom:0;right:0;left:0;background:rgba(15,17,21,.96);border-top:1px solid var(--border);padding:10px;display:flex;gap:8px}
+input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--text);padding:13px;font-size:15px}
+button.send{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 20px;font-size:15px;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.chip{white-space:nowrap;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="avatar">🐱</div>
+  <div>
+    <h1>دستیار</h1>
+    <div class="sub"><span class="dot"></span>محیط Muse در تلگرام — آماده‌ی کار</div>
+  </div>
+</header>
+
+<div class="chips">
+  <button class="chip" onclick="quick('پروفایل و سهمیه‌ام را نشان بده')">👤 سهمیه</button>
+  <button class="chip" onclick="quick('وضعیت اینستاگرام و فیسبوک را بررسی کن')">📱 شبکه‌های اجتماعی</button>
+  <button class="chip" onclick="quick('گزارش کارهای امروز را بفرست')">📊 گزارش امروز</button>
+  <button class="chip" onclick="quick('یک داستان خواب برایم تعریف کن')">🌙 داستان خواب</button>
+</div>
+
+<h2>گفتگو با دستیار</h2>
+<div id="chat"><div class="msg bot"><span>سلام! من دستیار‌ام 🐱 اینجا مثل محیط Muse با من حرف بزن؛ کارت را بنویس یا از دکمه‌ها استفاده کن. جواب در همین چت تلگرام می‌آید.</span></div></div>
+
+<h2>امکانات</h2>
+<div class="grid">
+  <button class="card" onclick="quick('کار جدید: ')"><span class="ic">📝</span>کار جدید<small>هر کاری را به دستیار بسپار</small></button>
+  <button class="card" onclick="quick('عکس بساز: ')"><span class="ic">🎨</span>ساخت عکس<small>توضیح بده، عکس را همین‌جا بگیر</small></button>
+  <button class="card" onclick="quick('ویدیو بساز: ')"><span class="ic">🎬</span>ساخت ویدیو<small>ویدیوی کوتاه با توضیح تو</small></button>
+  <button class="card" onclick="quick('یک داستان صوتی با موسیقی پس‌زمینه برایم بساز')"><span class="ic">🎧</span>داستان و صدا<small>قصه، ویس و موسیقی آرام</small></button>
+  <button class="card" onclick="quick('وضعیت و کارهای اینستاگرام را بررسی کن')"><span class="ic">📸</span>اینستاگرام<small>پست، کامنت، استوری، زمان‌بندی</small></button>
+  <button class="card" onclick="quick('وضعیت و کارهای فیسبوک را بررسی کن')"><span class="ic">👍</span>فیسبوک<small>ورود، پست‌ها و گزارش</small></button>
+  <button class="card" onclick="quick('کارهای من و تأییدهای در انتظار را نشان بده')"><span class="ic">📋</span>کارهای من<small>کارهای فعال و منتظر تأیید</small></button>
+  <button class="card" onclick="quick('یک یادآوری برایم بساز: ')"><span class="ic">⏰</span>یادآوری<small>زمان‌بندی کار و یادآوری</small></button>
+  <button class="card" onclick="quick('جستجو و تحقیق کن: ')"><span class="ic">🔎</span>جستجو و تحقیق<small>وب، اخبار، آب‌وهوا، قیمت</small></button>
+  <button class="card" onclick="quick('ابزارها: ترجمه، خلاصه، کپشن و هشتگ برایم آماده کن')"><span class="ic">🧰</span>ابزارها<small>ترجمه، خلاصه، کپشن، ایده</small></button>
+  <button class="card" onclick="quick('فایل‌ها و حافظه‌ام را نشان بده')"><span class="ic">🗂</span>فایل‌ها و حافظه<small>فایل‌های اخیر و یادداشت‌ها</small></button>
+  <button class="card" onclick="quick('گزارش‌ها را بفرست')"><span class="ic">📊</span>گزارش‌ها<small>گزارش کارها و تسک‌های زمان‌دار</small></button>
+  <button class="card" onclick="quick('پروفایل و سهمیه‌ام را نشان بده')"><span class="ic">👤</span>پروفایل و سهمیه<small>اشتراک، مصرف و ریست</small></button>
+  <button class="card" onclick="quick('بکاپ بگیر و برایم بفرست')"><span class="ic">🗄</span>بکاپ<small>پشتیبان کد و کامل، بازگردانی</small></button>
+  <button class="card wide" onclick="quick('وضعیت اتصال ربات و همه سرویس‌ها را بررسی کن')"><span class="ic">⚙️</span>وضعیت اتصال و تنظیمات<small>ربات، صدای پاسخ، گزارش خودکار و ری‌استارت</small></button>
+</div>
+
+<p class="note">🎤 برای ویس، دکمه‌ی میکروفون خود تلگرام را هر جا نگه دار و حرف بزن؛ دستیار با ویس جواب می‌دهد.<br>
+🔐 تأیید محتوا همین‌جا در تلگرام انجام می‌شود؛ پرداخت و تأییدهای امنیتی فقط داخل Muse.</p>
+
+<div class="bar">
+  <input id="inp" placeholder="پیامت را بنویس…" onkeydown="if(event.key==='Enter')sendMsg()">
+  <button class="send" onclick="sendMsg()">ارسال</button>
+</div>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+function addMsg(text, me){
+  const d=document.createElement('div'); d.className='msg '+(me?'me':'bot');
+  const s=document.createElement('span'); s.textContent=text; d.appendChild(s);
+  document.getElementById('chat').appendChild(d);
+  d.scrollIntoView({behavior:'smooth'});
+}
+function deliver(text){
+  addMsg(text,true);
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify({type:'miniapp', text:text}));
+    addMsg('ثبت شد 🐱 دارم انجامش می‌دم؛ جواب در چت تلگرام می‌آید.',false);
+  } else {
+    addMsg('برای ارسال واقعی، این مینی‌اپ باید داخل تلگرام باز شود.',false);
+  }
+}
+function sendMsg(){
+  const i=document.getElementById('inp'); const t=i.value.trim(); if(!t) return;
+  i.value=''; deliver(t);
+}
+function quick(t){
+  if (t.endsWith(': ')) { const i=document.getElementById('inp'); i.value=t; i.focus(); return; }
+  deliver(t);
+}
+</script>
+</body>
+</html>
