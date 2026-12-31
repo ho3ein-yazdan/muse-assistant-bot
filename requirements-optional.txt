@@ -1,0 +1,4 @@
+# Core bot: Python 3.10+ standard library only.
+# Optional local voice transcription:
+# faster-whisper
+# numpy

@@ -1,0 +1,16 @@
+.env
+config.json
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
+*.log
+*.lock
+backups/
+inbox.jsonl
+done.jsonl
+state.json
+progress.json
+pending.json
+settings.json
+*.zip

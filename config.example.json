@@ -1,0 +1,13 @@
+{
+  "admin_telegram_id": 0,
+  "bot_username": "your_bot_username",
+  "assistant_name": "دستیار",
+  "instagram_username": "",
+  "miniapp_url": "",
+  "ai_models": {
+    "rule": "newest free Google model first; fallback only one version older on quota exhaustion",
+    "tts": {"primary": "gemini-3.8-flash-tts", "fallback": "gemini-3.1-flash-tts-preview"},
+    "live": {"primary": "gemini-4-live", "fallback": "gemini-3-live"},
+    "voice": "Kore"
+  }
+}
